@@ -1,0 +1,13 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libsodium-dev pkg-config
+      - run: make -j4 CXX=${{ matrix.cxx }} all
+      - run: make -j4 CXX=${{ matrix.cxx }} test
