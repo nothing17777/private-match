@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>private-match: the protocol, step by step</title>
+<link rel="stylesheet" href="steps.css">
+</head>
+<body>
+<header>
+  <p><a href="./">Back to the live version</a></p>
+  <h1>Count shared customers without sharing the lists</h1>
+  <p>A store and an ad platform learn how many customers they have in common and what those
+  customers spent. Below is one real run of the protocol on made-up data. Values are cut to
+  12 hex digits.</p>
+</header>
+<main>
+  <nav>
+    <button id="back">Back</button>
+    <span id="where" aria-live="polite"></span>
+    <button id="next">Next</button>
+  </nav>
+  <h2 id="title"></h2>
+  <p id="text"></p>
+  <div class="sides">
+    <section class="platform"><h3>Ad platform can see</h3><div id="platform"></div></section>
+    <section class="store"><h3>Store can see</h3><div id="store"></div></section>
+  </div>
+  <p class="hidden-note"><strong>Stays hidden:</strong> <span id="hidden"></span></p>
+  <p class="caveat">This run adds no noise. Both sides also learn the size of the other list.
+  Educational code, unaudited, not for real personal data.</p>
+</main>
+<script src="transcript.js"></script>
+<script src="steps.js"></script>
+</body>
+</html>

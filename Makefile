@@ -16,7 +16,7 @@ LIB := $(filter-out src/main.cpp,$(wildcard src/*.cpp))
 HDR := $(wildcard src/*.hpp)
 LINK = $(CXX) $(CXXFLAGS) $(SODIUM_CFLAGS) -Isrc $(filter %.cpp,$^) -o $@ $(SODIUM_LIBS)
 
-TOOLS := build/bench build/attack_hashes build/attack_dp build/export_transcript
+TOOLS := build/bench build/attack_hashes build/attack_dp build/export_transcript build/export_vectors
 
 all: build/pmatch $(TOOLS)
 
@@ -53,10 +53,13 @@ attacks: build/attack_hashes build/attack_dp
 	./build/attack_hashes
 	./build/attack_dp
 
-transcript: build/export_transcript
+transcript: build/export_transcript build/export_vectors
 	./build/export_transcript docs/transcript.js
+
+vectors: build/export_vectors
+	./build/export_vectors > tests/web_vectors.json
 
 clean:
 	rm -rf build
 
-.PHONY: all test fuzz bench attacks transcript clean
+.PHONY: all test fuzz bench attacks transcript vectors clean

@@ -6,7 +6,14 @@ each other their lists.
 
 > Educational and unaudited. Do not use it on real personal data.
 
-**[Step through a real run](https://nothing17777.github.io/private-match/)**
+**[Run it live and try to steal the emails](https://nothing17777.github.io/private-match/)** or
+**[step through a recorded run](https://nothing17777.github.io/private-match/steps.html)**
+
+![Two customer lists, what each side receives, and an attack that reads nothing](docs/img/share.png)
+
+The live page runs a JavaScript version of the protocol (`docs/protocol.js`, `docs/ristretto.js`) with both
+sides in one tab and no noise. `node --test tests/web_test.mjs` compares its group operations byte for byte
+with libsodium. It is not constant time and is only for the demo.
 
 ## Quick start
 

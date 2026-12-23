@@ -1,0 +1,17 @@
+.code{padding:14px 0}
+#status{font-size:18px;font-weight:600;min-height:27px}
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.sides h2{font-size:15px;margin-bottom:8px}
+.list{display:grid;gap:6px}.person{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.sale{grid-template-columns:minmax(0,1fr) 84px auto}
+.list input{width:100%;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:6px;font-size:14px}.sale input+input{text-align:right;font-variant-numeric:tabular-nums}.list input.bad{border-color:var(--bad)}
+.person.hit input{border-color:var(--good);background:#eef8f2}
+.person button{min-height:38px;width:34px;padding:0;border-color:transparent;color:var(--soft);font-size:18px}.add{margin-top:8px;min-height:36px;padding:6px 12px;font-size:14px}
+.got ol{list-style:none;margin:0;padding:12px;display:grid;gap:2px;min-height:196px;align-content:start;background:#0f1216;color:#c9d0da;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;border-radius:6px}
+.got li{display:flex;justify-content:space-between;gap:10px;white-space:nowrap}.got li span:first-child{overflow:hidden;text-overflow:ellipsis}.got li span+span{color:#8d97a6}
+.got li.match,.got li.match span+span{color:#7ff0b6}.got li.read,.got li.read span+span{color:#ff8478}.got li.empty{color:#8d97a6;white-space:normal;font-family:inherit}
+#read-box.leak dd{color:var(--bad)}#read-box.safe dd{color:var(--good)}
+aside h2{margin-bottom:6px}
+@media(max-width:900px){.sides{gap:22px 12px}.list input{font-size:16px;padding:0 8px}}
+@media(max-width:640px){.sides{grid-template-columns:minmax(0,1fr)}.got ol{min-height:0}}
+/* On phones the result line stays in sight while the controls are used. */
+@media(max-width:900px){header{position:static}.bench{display:flex;flex-direction:column;align-items:stretch;gap:14px}.view{display:contents}#status{position:sticky;top:0;z-index:3;padding:8px 0;background:#fff}}

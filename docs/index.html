@@ -2,34 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>private-match: the protocol, step by step</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>private-match: compare two customer lists without sharing them</title>
+<meta name="description" content="An ad platform and a store find out how many customers they share, without showing each other their lists. Run it live and try to break it.">
+<meta property="og:title" content="Compare two lists without sharing them">
+<meta property="og:description" content="Run a private matching protocol live in your browser, then attack it and try to read the emails.">
+<meta property="og:image" content="https://nothing17777.github.io/private-match/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="live.css">
 </head>
 <body>
-<header>
-  <h1>Count shared customers without sharing the lists</h1>
-  <p>A store and an ad platform learn how many customers they have in common and what those
-  customers spent. Below is one real run of the protocol on made-up data. Values are cut to
-  12 hex digits.</p>
-</header>
-<main>
-  <nav>
-    <button id="back">Back</button>
-    <span id="where" aria-live="polite"></span>
-    <button id="next">Next</button>
-  </nav>
-  <h2 id="title"></h2>
-  <p id="text"></p>
-  <div class="sides">
-    <section class="platform"><h3>Ad platform can see</h3><div id="platform"></div></section>
-    <section class="store"><h3>Store can see</h3><div id="store"></div></section>
+<header><a class="brand" href="./">private-match</a><nav aria-label="Pages"><a href="./" aria-current="page">Live match</a><a href="steps.html">Step by step</a></nav><a class="code" href="https://github.com/nothing17777/private-match" target="_blank" rel="noopener">Code</a></header>
+<main class="demo">
+  <div class="intro"><h1>Compare two lists without sharing them</h1><p>An ad platform wants to know how much its viewers spent at a store. Neither side may show the other its customers. Edit the lists, match them, then try to steal the emails.</p></div>
+  <div class="bench">
+    <div class="view">
+      <p id="status" role="status"></p>
+      <div class="sides">
+        <section><h2>Ad platform’s list <small>people who saw the ad</small></h2><div id="platform" class="list"></div><button class="add" id="add-platform">Add a person</button></section>
+        <section><h2>Store’s list <small>people who bought</small></h2><div id="store" class="list"></div><button class="add" id="add-store">Add a sale</button></section>
+        <section class="got"><h2>What the store receives</h2><ol id="to-store"></ol></section>
+        <section class="got"><h2>What the platform receives</h2><ol id="to-platform"></ol></section>
+      </div>
+    </div>
+    <aside>
+      <dl class="numbers"><div><dt>Shared customers</dt><dd id="n-count">–</dd></div><div><dt>They spent</dt><dd id="n-total">–</dd></div><div id="read-box"><dt>Emails stolen</dt><dd id="n-read">–</dd></div><div><dt>Guesses tried</dt><dd id="n-tries">–</dd></div></dl>
+      <div><h2 id="how">How the platform hides emails</h2><div class="switch" role="group" aria-labelledby="how"><button id="use-protocol" aria-pressed="true">This protocol</button><button id="use-hash" aria-pressed="false">Plain hashing</button></div></div>
+      <button class="main" id="run">Match the lists</button>
+      <button id="attack" disabled>Steal the emails</button>
+      <p class="note" id="explain"></p>
+    </aside>
   </div>
-  <p class="hidden-note"><strong>Stays hidden:</strong> <span id="hidden"></span></p>
-  <p class="caveat">This run adds no noise. Both sides also learn the size of the other list.
-  Educational code, unaudited, not for real personal data.</p>
+  <p class="more">Everything runs in your browser and nothing you type is sent anywhere. The page uses my JavaScript version of the C++ protocol, checked byte for byte against libsodium. Both sides still learn how long the other list is. This is an educational project that no security expert has reviewed, so do not use it for real personal data. <a href="https://github.com/nothing17777/private-match#readme" target="_blank" rel="noopener">How it works</a></p>
 </main>
-<script src="transcript.js"></script>
-<script src="app.js"></script>
+<script type="module" src="live.js"></script>
 </body>
 </html>
